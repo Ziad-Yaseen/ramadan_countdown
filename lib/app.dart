@@ -5,6 +5,11 @@ class RamadanCountdown extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp.router();
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'Ramadan Countdown',
+      theme: ThemeData(primarySwatch: Colors.blue),
+      home: Scaffold(),
+    );
   }
 }
