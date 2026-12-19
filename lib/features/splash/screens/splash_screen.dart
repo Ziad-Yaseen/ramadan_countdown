@@ -36,7 +36,7 @@ class _SplashScreenState extends State<SplashScreen>
   Future<void> _start() async {
     Future.delayed(const Duration(seconds: 2), () {
       if (!mounted) return;
-      // context.go(RouteNames.countdown);
+      context.go(RouteNames.countdown);
     });
   }
 
