@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
 
+import '../../../../core/constants/app_colors.dart';
+
 class SettingsButton extends StatelessWidget {
   const SettingsButton({super.key});
 
@@ -10,7 +12,7 @@ class SettingsButton extends StatelessWidget {
       width: 44,
       decoration: BoxDecoration(
         shape: .circle,
-        // color: 
+        color: AppColorsDark().kSurface,
       ),
     );
   }
