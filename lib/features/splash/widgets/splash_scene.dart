@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/constants/app_colors.dart';
 import '../../../core/scenes/scene_kit.dart';
 
 const List<List<double>> _stars = [
@@ -65,7 +66,7 @@ class _StarsPainter extends CustomPainter {
       canvas.drawCircle(
         Offset(s[0] * size.width, s[1] * size.height),
         s[2],
-        Paint()..color = kStar.withValues(alpha: opacity),
+        Paint()..color = ConstColors.kStar.withValues(alpha: opacity),
       );
     }
   }
@@ -93,11 +94,11 @@ class _SkylinePainter extends CustomPainter {
     canvas.scale(size.width / 342);
     canvas.translate(0, -90);
     final s = SceneCanvas(canvas);
-    s.hills(110, k(0x27357A), 14);
-    s.hills(140, k(0x141F4F), 10);
-    s.mosque(40, 160, .8, k(0x0B1235));
-    s.mosque(250, 166, .6, k(0x0B1235));
-    s.rect(0, 160, 342, 60, k(0x0B1235));
+    s.hills(110, ConstColors.kBeforeRamadanHillsFar, 14);
+    s.hills(140, ConstColors.kBeforeRamadanHillsNear, 10);
+    s.mosque(40, 160, .8, ConstColors.kNightSilhouette);
+    s.mosque(250, 166, .6, ConstColors.kNightSilhouette);
+    s.rect(0, 160, 342, 60, ConstColors.kNightSilhouette);
   }
 
   @override

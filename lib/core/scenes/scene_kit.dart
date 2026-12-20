@@ -3,15 +3,11 @@ import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../constants/app_colors.dart';
+
 const double kSceneW = 342;
 const double kSceneH = 220;
 const double kSceneRadius = 24;
-
-const Color kGold = Color(0xFFF2C14E);
-const Color kStar = Color(0xFFFFF6DC);
-const Color _window = Color(0xFFFFC86B);
-
-Color k(int rgb) => Color(0xFF000000 | rgb);
 
 class SceneCanvas {
   SceneCanvas(this.c);
@@ -152,7 +148,7 @@ class SceneCanvas {
     );
   }
 
-  void stars(List<List<double>> pts, {Color col = kStar}) {
+  void stars(List<List<double>> pts, {Color col = ConstColors.kStar}) {
     for (final p in pts) {
       circle(p[0], p[1], p[2], col);
     }
@@ -251,7 +247,7 @@ class SceneCanvas {
       [-6, -60],
     ], col);
     for (final wx in [12.0, 28.0, 44.0]) {
-      rect(wx, -22, 7, 14, _window, rx: 3.5);
+      rect(wx, -22, 7, 14, ConstColors.kWindowLight, rx: 3.5);
     }
     c.restore();
   }
@@ -260,8 +256,8 @@ class SceneCanvas {
     double cx,
     double cy,
     double sc, {
-    Color body = const Color(0xFFFFB238),
-    Color metal = const Color(0xFFE9C168),
+    Color body = ConstColors.kLanternAmber,
+    Color metal = ConstColors.kBrassGold,
     bool glow = true,
   }) {
     stroke(
@@ -318,7 +314,7 @@ class SceneCanvas {
       Path()
         ..moveTo(0, y)
         ..quadraticBezierTo(171, y + 2 * sag, 342, y),
-      const Color(0xFFE9C168),
+      ConstColors.kBrassGold,
     );
     for (var i = 1; i < 12; i++) {
       final t = i / 12;
@@ -336,9 +332,9 @@ class SceneCanvas {
     c.save();
     c.translate(x, y);
     c.scale(r / 24);
-    ellipse(0, 8, 26, 14, k(0xB9793A));
-    ellipse(0, 0, 26, 16, k(0xE0A85F));
-    ellipse(0, -3, 19, 10, k(0xF1C77F));
+    ellipse(0, 8, 26, 14, ConstColors.kCookieBrown);
+    ellipse(0, 0, 26, 16, ConstColors.kKahkBody);
+    ellipse(0, -3, 19, 10, ConstColors.kKahkTop);
     for (final d in const [
       [-9.0, -6.0, 1.8],
       [0.0, -9.0, 1.8],
@@ -347,7 +343,7 @@ class SceneCanvas {
       [12.0, 2.0, 1.5],
       [-14.0, 1.0, 1.5],
     ]) {
-      circle(d[0], d[1], d[2], Colors.white);
+      circle(d[0], d[1], d[2], ConstColors.kWhite);
     }
     c.restore();
   }
