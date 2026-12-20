@@ -19,6 +19,10 @@ class CountdownScreen extends StatelessWidget {
           padding: EdgeInsetsDirectional.only(start: 24),
           child: SettingsButton(),
         ),
+        actions: [
+          Text('عدّاد رمضان'),
+          Image.asset('assets/splash/splash_mark.png'),
+        ],
       ),
     );
   }
