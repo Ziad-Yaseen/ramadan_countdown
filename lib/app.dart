@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'core/router/app_router.dart';
+import 'core/styles/app_themes.dart';
 
 class RamadanCountdown extends StatelessWidget {
   const RamadanCountdown({super.key});
@@ -9,8 +10,10 @@ class RamadanCountdown extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
+      darkTheme: AppThemes().dark,
+      theme: AppThemes().light,
+      themeMode: .dark,
       title: 'Ramadan Countdown',
-      theme: ThemeData(primarySwatch: Colors.blue),
       routerConfig: AppRouter.router,
     );
   }
