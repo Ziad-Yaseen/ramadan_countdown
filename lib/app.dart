@@ -15,6 +15,8 @@ class RamadanCountdown extends StatelessWidget {
       themeMode: .dark,
       title: 'Ramadan Countdown',
       routerConfig: AppRouter.router,
+      builder: (context, child) =>
+          Directionality(textDirection: .rtl, child: child!),
     );
   }
 }
