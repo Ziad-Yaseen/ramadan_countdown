@@ -44,37 +44,33 @@ class AmendmentDateWidget extends StatelessWidget {
           ),
 
           const Gap(14 + 12),
-          BlocProvider(
-            create: (context) => SettingsCubit(),
-            child: BlocBuilder<SettingsCubit, int>(
-              builder: (context, state) => Row(
-                mainAxisAlignment: .spaceBetween,
-                children: [
-                  IconButton(
-                    style: IconButton.styleFrom(
-                      backgroundColor: AppColorsDark().kAccent,
-                    ),
-                    onPressed: () => context.read<SettingsCubit>().addOne(),
-                    icon: const Icon(Icons.add),
+          BlocBuilder<SettingsCubit, int>(
+            builder: (context, state) => Row(
+              mainAxisAlignment: .spaceBetween,
+              children: [
+                IconButton(
+                  style: IconButton.styleFrom(
+                    backgroundColor: AppColorsDark().kAccent,
                   ),
-                  Text(
-                    '${context.read<SettingsCubit>().state} يوم',
-                    style: GoogleFonts.cairo(
-                      fontSize: 22,
-                      fontWeight: .bold,
-                      color: AppColorsDark().kTextPrimary,
-                    ),
+                  onPressed: () => context.read<SettingsCubit>().addOne(),
+                  icon: const Icon(Icons.add),
+                ),
+                Text(
+                  '${context.read<SettingsCubit>().state} يوم',
+                  style: GoogleFonts.cairo(
+                    fontSize: 22,
+                    fontWeight: .bold,
+                    color: AppColorsDark().kTextPrimary,
                   ),
-                  IconButton(
-                    style: IconButton.styleFrom(
-                      backgroundColor: AppColorsDark().kAccent,
-                    ),
-                    onPressed: () =>
-                        context.read<SettingsCubit>().subtractOne(),
-                    icon: const Icon(Icons.remove),
+                ),
+                IconButton(
+                  style: IconButton.styleFrom(
+                    backgroundColor: AppColorsDark().kAccent,
                   ),
-                ],
-              ),
+                  onPressed: () => context.read<SettingsCubit>().subtractOne(),
+                  icon: const Icon(Icons.remove),
+                ),
+              ],
             ),
           ),
         ],
