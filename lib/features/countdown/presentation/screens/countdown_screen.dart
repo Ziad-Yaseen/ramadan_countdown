@@ -29,21 +29,71 @@ class _CountdownScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColorsDark().kBackground,
       appBar: const AppAppBar(),
-      body: const Padding(
-        padding: EdgeInsets.symmetric(horizontal: 24.0, vertical: 24),
+      body: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 24),
         child: Column(
           children: [
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 24.0),
-              child: SceneView(SceneType.arafah),
+              padding: const EdgeInsets.symmetric(horizontal: 24.0),
+              child: BlocBuilder<CountdownCubit, CountdownState>(
+                builder: (ctx, state) {
+                  if (state is LoadingCountdown) {
+                    return SizedBox(
+                      height: 220,
+
+                      child: LoadingIndicator(color: AppColorsDark().kAccent),
+                    );
+                  }
+                  if (state is BeforeRamadan) {
+                    return const SceneView(SceneType.beforeRamadan);
+                  }
+                  if (state is WaqfatRamadan) {
+                    return const SceneView(SceneType.waqfatRamadan);
+                  }
+                  if (state is RamadanDay) {
+                    if (state.tens == RamadanTens.first) {
+                      return const SceneView(SceneType.firstTen);
+                    }
+                    if (state.tens == RamadanTens.middle) {
+                      return const SceneView(SceneType.middleTen);
+                    }
+                    if (state.tens == RamadanTens.last) {
+                      return const SceneView(SceneType.lastTen);
+                    }
+                  }
+                  if (state is LaylatAlRuya) {
+                    return const SceneView(SceneType.laylatAlRuya);
+                  }
+                  if (state is WaqfatFitr) {
+                    return const SceneView(SceneType.waqfatFitr);
+                  }
+                  if (state is EidFitr) {
+                    return const SceneView(SceneType.eidFitr);
+                  }
+                  if (state is BeforeAdha) {
+                    return const SceneView(SceneType.beforeAdha);
+                  }
+                  if (state is Arafah) {
+                    return const SceneView(SceneType.arafah);
+                  }
+                  if (state is EidAdha) {
+                    return const SceneView(SceneType.eidAdha);
+                  }
+
+                  return SizedBox(
+                    height: 220,
+                    child: LoadingIndicator(color: AppColorsDark().kAccent),
+                  );
+                },
+              ),
             ),
-            Gap(38.11),
-            StateTitle(
+            const Gap(38.11),
+            const StateTitle(
               title: 'باقٍ على رمضان',
               subtitle: 'نسأل الله أن يبلّغنا الشهر الكريم',
             ),
-            Gap(33),
-            DateCard(),
+            const Gap(33),
+            const DateCard(),
           ],
         ),
       ),
