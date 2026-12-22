@@ -31,19 +31,29 @@ class _CountdownScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColorsDark().kBackground,
       appBar: const AppAppBar(),
-      body: const Padding(
-        padding: EdgeInsets.symmetric(horizontal: 24.0, vertical: 24),
-        child: Column(
-          children: [
-            SceneViewBuilder(),
-            Gap(38.11),
-            DayTitleAndDescription(),
-            Gap(33),
-            CustomCasesWidgets(),
-            CountdownDateCard(),
-            Spacer(),
-            OccasionFooterDateCard(),
-            Gap(24),
+      body: const SafeArea(
+        child: CustomScrollView(
+          physics: BouncingScrollPhysics(),
+          slivers: [
+            SliverFillRemaining(
+              hasScrollBody: false,
+              child: Padding(
+                padding: EdgeInsets.all(24),
+                child: Column(
+                  children: [
+                    SceneViewBuilder(),
+                    Gap(38.11),
+                    DayTitleAndDescription(),
+                    Gap(33),
+                    CustomCasesWidgets(),
+                    CountdownDateCard(),
+                    Spacer(),
+                    OccasionFooterDateCard(),
+                    Gap(24),
+                  ],
+                ),
+              ),
+            ),
           ],
         ),
       ),

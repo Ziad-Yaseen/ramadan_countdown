@@ -48,9 +48,10 @@ class DayTitleAndDescription extends StatelessWidget {
           );
         }
         if (state is EidFitr) {
-          return const StateTitle(
+          return StateTitle(
             title: 'عيد فطر مبارك',
-            subtitle: 'تقبّل الله منا ومنكم · اليوم الأول من العيد',
+            subtitle:
+                'تقبّل الله منا ومنكم · اليوم ${['الأول', 'الثاني', 'الثالث'][state.eidDay - 1]} من العيد',
           );
         }
         if (state is BeforeAdha) {
@@ -66,9 +67,10 @@ class DayTitleAndDescription extends StatelessWidget {
           );
         }
         if (state is EidAdha) {
-          return const StateTitle(
+          return StateTitle(
             title: 'عيد أضحى مبارك',
-            subtitle: 'اليوم الأول من العيد · كل عام وأنتم بخير',
+            subtitle:
+                'اليوم ${['الأول', 'الثاني', 'الثالث', 'الرابع'][state.eidDay - 1]} من العيد · كل عام وأنتم بخير',
           );
         }
 

@@ -20,19 +20,22 @@ CountdownActive computeCountdown(DateTime now, {int offsetDays = 0}) {
 
   DateTime nextRamadan() => greg(m >= 9 ? y + 1 : y, 9, 1);
 
+  final tomorrow = DateTime(now.year, now.month, now.day + 1);
+
   switch (m) {
     case 9:
       {
         final eid = greg(y, 10, 1);
-        if (isLastDay) {
-          return WaqfatFitr(remaining: until(eid), cardDate: eid);
-        }
+
         if (d == 29) {
           return LaylatAlRuya(
-            remaining: until(eid),
-            cardDate: eid,
+            remaining: until(tomorrow),
+            cardDate: tomorrow,
             target: RuyaTarget.eidFitr,
           );
+        }
+        if (isLastDay) {
+          return WaqfatFitr(remaining: until(eid), cardDate: eid);
         }
         return RamadanDay(
           remaining: until(eid),
@@ -68,10 +71,9 @@ CountdownActive computeCountdown(DateTime now, {int offsetDays = 0}) {
     case 11:
       {
         if (d == 29) {
-          final monthStart = greg(y, 12, 1);
           return LaylatAlRuya(
-            remaining: until(monthStart),
-            cardDate: monthStart,
+            remaining: until(tomorrow),
+            cardDate: tomorrow,
             target: RuyaTarget.eidAdha,
           );
         }
@@ -108,15 +110,16 @@ CountdownActive computeCountdown(DateTime now, {int offsetDays = 0}) {
     default:
       {
         final ramadan = greg(y, 9, 1);
-        if (m == 8 && isLastDay) {
-          return WaqfatRamadan(remaining: until(ramadan), cardDate: ramadan);
-        }
+
         if (m == 8 && d == 29) {
           return LaylatAlRuya(
-            remaining: until(ramadan),
-            cardDate: ramadan,
+            remaining: until(tomorrow),
+            cardDate: tomorrow,
             target: RuyaTarget.ramadan,
           );
+        }
+        if (m == 8 && isLastDay) {
+          return WaqfatRamadan(remaining: until(ramadan), cardDate: ramadan);
         }
         return BeforeRamadan(remaining: until(ramadan), cardDate: ramadan);
       }
