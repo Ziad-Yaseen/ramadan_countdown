@@ -5,16 +5,27 @@ import 'package:google_fonts/google_fonts.dart';
 import '../constants/app_colors.dart';
 
 class DateCard extends StatelessWidget {
-  const DateCard({super.key});
+  const DateCard({
+    super.key,
+    required this.day,
+    required this.hour,
+    required this.minute,
+    required this.second,
+  });
+  final int day;
+  final int hour;
+  final int minute;
+  final int second;
 
   @override
   Widget build(BuildContext context) {
     final List<String> days = ['ثانية', 'دقيقة', 'ساعة', 'يوم'];
+    final List<int> time = [second, minute, hour, day];
     return Row(
       spacing: 8,
       children: List.generate(
         4,
-        ((index) => _SingleCard(text: days[index], time: 1)),
+        ((index) => _SingleCard(text: days[index], time: time[index])),
       ),
     );
   }

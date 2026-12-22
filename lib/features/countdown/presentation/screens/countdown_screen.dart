@@ -7,8 +7,10 @@ import '../../../../core/constants/app_colors.dart';
 import '../../cubit/countdown_cubit.dart';
 import '../../cubit/countdown_info.dart';
 import '../widgets/app_appbar.dart';
+import '../widgets/countdown_date_card.dart';
 import '../widgets/custom_cases_widgets.dart';
 import '../widgets/day_title_and_disc.dart';
+import '../widgets/occasion_footer_date_card.dart';
 import '../widgets/scene_view_builder.dart';
 
 class CountdownScreen extends StatelessWidget {
@@ -39,7 +41,10 @@ class _CountdownScreen extends StatelessWidget {
             DayTitleAndDescription(),
             Gap(33),
             CustomCasesWidgets(),
-            DateCard(),
+            CountdownDateCard(),
+            Spacer(),
+            OccasionFooterDateCard(),
+            Gap(24),
           ],
         ),
       ),
