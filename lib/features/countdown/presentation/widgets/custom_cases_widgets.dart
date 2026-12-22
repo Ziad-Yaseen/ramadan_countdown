@@ -23,9 +23,9 @@ class CustomCasesWidgets extends StatelessWidget {
           );
         }
 
-        if (state is BeforeRamadan) {
-          return const SizedBox.shrink();
-        }
+        // if (state is BeforeRamadan) {
+        //   return const SizedBox.shrink();
+        // }
         if (state is WaqfatRamadan) {
           return Padding(
             padding: const EdgeInsets.only(bottom: 14),
@@ -115,6 +115,7 @@ class CustomCasesWidgets extends StatelessWidget {
                 ),
                 Text(
                   'لو اختلف الإعلان عن التطبيق، عدّل اليوم من الإعدادات.',
+                  textAlign: .center,
                   style: GoogleFonts.cairo(
                     fontSize: 16,
                     fontWeight: .w400,

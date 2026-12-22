@@ -10,6 +10,7 @@ class OddNights extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
+      mainAxisAlignment: .center,
       spacing: 12,
       children: List.generate(5, ((index) {
         final List<int> days = [21, 23, 25, 27, 29];
