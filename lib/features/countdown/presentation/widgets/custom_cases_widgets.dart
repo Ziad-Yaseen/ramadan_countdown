@@ -23,9 +23,9 @@ class CustomCasesWidgets extends StatelessWidget {
           );
         }
 
-        // if (state is BeforeRamadan) {
-        //   return const SizedBox.shrink();
-        // }
+        if (state is BeforeRamadan) {
+          return const SizedBox.shrink();
+        }
         if (state is WaqfatRamadan) {
           return Padding(
             padding: const EdgeInsets.only(bottom: 14),
