@@ -1,4 +1,4 @@
-package com.example.ramadan_countdown
+package com.ziadyaseen.ramadan_countdown
 
 import io.flutter.embedding.android.FlutterActivity
 
