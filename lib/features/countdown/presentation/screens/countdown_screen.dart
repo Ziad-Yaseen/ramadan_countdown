@@ -9,7 +9,6 @@ import '../../cubit/countdown_info.dart';
 import '../widgets/app_appbar.dart';
 import '../widgets/custom_cases_widgets.dart';
 import '../widgets/day_title_and_disc.dart';
-import '../widgets/odd_nights.dart';
 import '../widgets/scene_view_builder.dart';
 
 class CountdownScreen extends StatelessWidget {
