@@ -2,7 +2,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/components/date_card.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../cubit/countdown_cubit.dart';
 import '../../cubit/countdown_info.dart';
