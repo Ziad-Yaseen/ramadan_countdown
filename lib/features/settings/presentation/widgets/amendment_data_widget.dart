@@ -31,15 +31,12 @@ class AmendmentDateWidget extends StatelessWidget {
             ),
           ),
           const Gap(12 + 17 + 12.9),
-          Padding(
-            padding: const EdgeInsetsDirectional.only(end: 38.0),
-            child: Text(
-              'التطبيق بيحسب بتقويم أم القرى. لو دار الإفتاء أعلنت يوم مختلف في بلدك، زوّد أو انقص يوم.',
-              style: GoogleFonts.cairo(
-                fontWeight: .w400,
-                fontSize: 14,
-                color: AppColorsDark().kTextMuted,
-              ),
+          Text(
+            'التطبيق بيحسب بتقويم أم القرى. لو دار الإفتاء أعلنت يوم مختلف في بلدك، زوّد أو انقص يوم.',
+            style: GoogleFonts.cairo(
+              fontWeight: .w400,
+              fontSize: 14,
+              color: AppColorsDark().kTextMuted,
             ),
           ),
 
@@ -51,6 +48,7 @@ class AmendmentDateWidget extends StatelessWidget {
                 IconButton(
                   style: IconButton.styleFrom(
                     backgroundColor: AppColorsDark().kAccent,
+                    foregroundColor: AppColorsDark().kBackground,
                   ),
                   onPressed: () => context.read<SettingsCubit>().addOne(),
                   icon: const Icon(Icons.add),
@@ -66,6 +64,7 @@ class AmendmentDateWidget extends StatelessWidget {
                 IconButton(
                   style: IconButton.styleFrom(
                     backgroundColor: AppColorsDark().kAccent,
+                    foregroundColor: AppColorsDark().kBackground,
                   ),
                   onPressed: () => context.read<SettingsCubit>().subtractOne(),
                   icon: const Icon(Icons.remove),
