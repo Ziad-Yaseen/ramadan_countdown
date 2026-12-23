@@ -48,6 +48,7 @@ class _CountdownScreen extends StatelessWidget {
                     CustomCasesWidgets(),
                     CountdownDateCard(),
                     Spacer(),
+                    Gap(32),
                     OccasionFooterDateCard(),
                     Gap(24),
                   ],
